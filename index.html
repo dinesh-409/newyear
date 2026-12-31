@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <title>Happy New Year 2027</title>
+    <meta name="claude:search"
+        content="An animated, personalised New Year greeting card. Tap through a sky lantern, a love note, firework rockets, promises, a champagne toast and polaroid photos on a starry purple sky.">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        html,
+        body {
+            height: 100%;
+            overflow: hidden;
+            background: #24103f
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+            color: #fff;
+            text-align: center
+        }
+
+        #bg,
+        canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%
+        }
+
+        #bg {
+            background: linear-gradient(#170b38, #2c1656 35%, #4a2378 65%, #24103f);
+            transition: filter 1s
+        }
+
+        #bg.warm {
+            background: radial-gradient(ellipse at 55% 105%, #a0605a, transparent 60%), linear-gradient(#170b38, #3a1a5e 45%, #7a347c 75%, #4a2355)
+        }
+
+        canvas {
+            pointer-events: none
+        }
+
+        #s {
+            position: relative;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+            padding: 24px;
+            transition: opacity .6s
+        }
+
+        h1 {
+            font-size: clamp(34px, 7vw, 72px);
+            line-height: 1.1
+        }
+
+        h2 {
+            font-size: clamp(24px, 4.5vw, 44px)
+        }
+
+        .g {
+            font-family: 'Instrument Serif', serif;
+            font-style: italic;
+            font-weight: 400;
+            color: #f5c978;
+            display: block;
+            font-size: 1.25em
+        }
+
+        p {
+            font-size: clamp(14px, 2vw, 19px);
+            max-width: 30em;
+            line-height: 1.6
+        }
+
+        button {
+            border: 0;
+            border-radius: 40px;
+            padding: 13px 34px;
+            font: 700 14px 'Plus Jakarta Sans', sans-serif;
+            color: #3a1a0c;
+            background: linear-gradient(#ffe7a8, #f0a44c);
+            box-shadow: 0 6px 28px #f0a44c66;
+            cursor: pointer;
+            animation: in .8s
+        }
+
+        button::after {
+            content: " →"
+        }
+
+        button:focus-visible {
+            outline: 3px solid #fff
+        }
+
+        .from {
+            position: absolute;
+            left: 8%;
+            top: 22%;
+            font-size: 10px;
+            letter-spacing: 3px;
+            color: #f5c978
+        }
+
+        .in {
+            animation: in 1s both
+        }
+
+        @keyframes in {
+            from {
+                opacity: 0;
+                transform: translateY(14px)
+            }
+        }
+
+        .lan {
+            width: 130px;
+            height: 170px;
+            border-radius: 30% 30% 14% 14%/18% 18% 8% 8%;
+            background: radial-gradient(ellipse at 50% 100%, #fff9d0, #ffc560 45%, #e98a3c);
+            box-shadow: 0 0 80px #ffae4a88;
+            display: grid;
+            place-items: center;
+            font-size: 44px;
+            animation: bob 3s ease-in-out infinite alternate;
+            flex: none
+        }
+
+        @keyframes bob {
+            to {
+                translate: 0 -14px
+            }
+        }
+
+        .lan.fly {
+            transition: transform 2.6s ease-in;
+            transform: translateY(-90vh) scale(.4)
+        }
+
+        .mini {
+            position: absolute;
+            width: 14px;
+            height: 19px;
+            box-shadow: 0 0 14px #ffae4a
+        }
+
+        .note {
+            text-align: left;
+            width: min(560px, 100%)
+        }
+
+        .note p {
+            margin-top: 8px;
+            min-height: 1em
+        }
+
+        #rk {
+            display: flex;
+            align-items: flex-end;
+            height: 240px;
+            margin-top: 20px
+        }
+
+        .r {
+            width: 34px;
+            margin: 0 8px;
+            transform-origin: 50% 100%;
+            position: relative;
+            transition: transform 1.3s cubic-bezier(.5, 0, .9, .5), opacity 1.3s
+        }
+
+        .r i {
+            display: block;
+            width: 34px;
+            height: 96px;
+            border-block: 9px solid #e9b85c;
+            background: var(--c);
+            position: relative
+        }
+
+        .r i::before {
+            content: "";
+            position: absolute;
+            bottom: calc(100% + 9px);
+            left: 0;
+            border: 17px solid transparent;
+            border-bottom: 30px solid #8a2f86;
+            border-top: 0
+        }
+
+        .r::after {
+            content: "";
+            display: block;
+            width: 3px;
+            height: 90px;
+            margin: auto;
+            background: repeating-linear-gradient(#e9b85c 0 5px, #a03a6a 5px 10px)
+        }
+
+        .r.go {
+            transform: translateY(-110vh) !important;
+            opacity: .2
+        }
+
+        .bow {
+            font-size: 44px;
+            margin-top: -30px;
+            filter: sepia(1) saturate(4)
+        }
+
+        .wish {
+            color: #fff1c4;
+            text-shadow: 0 0 16px #ffc560;
+            min-height: 2em;
+            font-size: clamp(20px, 3.5vw, 32px);
+            font-weight: 700
+        }
+
+        .card {
+            width: min(380px, 85vw);
+            min-height: 180px;
+            background: linear-gradient(#fbf1e2, #ecd6b4);
+            color: #3b2160;
+            display: grid;
+            place-content: center;
+            gap: 12px;
+            padding: 20px;
+            transform: rotate(-2deg);
+            box-shadow: 0 20px 50px #0006;
+            font: italic 30px 'Instrument Serif', serif
+        }
+
+        .card b {
+            color: #c99335;
+            font-size: 16px
+        }
+
+        .glass {
+            display: flex;
+            gap: 30px;
+            height: 220px
+        }
+
+        .gl {
+            position: relative;
+            width: 56px;
+            height: 220px;
+            animation: clink 1.6s both
+        }
+
+        .gl:last-child {
+            --d: -1
+        }
+
+        .gl::before {
+            content: "";
+            position: absolute;
+            inset: 0 0 90px;
+            border: 2px solid #fff9;
+            border-radius: 6px 6px 50% 50%;
+            background: linear-gradient(transparent 22%, #ffe9a6 22%, #e8a83e)
+        }
+
+        .gl::after {
+            content: "";
+            position: absolute;
+            left: 27px;
+            top: 130px;
+            height: 88px;
+            width: 3px;
+            background: #fffa;
+            box-shadow: 0 0 0 0 #fff
+        }
+
+        @keyframes clink {
+            0% {
+                transform: translateX(calc(var(--d, 1)*-70px))
+            }
+
+            60% {
+                transform: translateX(calc(var(--d, 1)*10px)) rotate(calc(var(--d, 1)*16deg))
+            }
+        }
+
+        .pol {
+            background: #fffaf2;
+            padding: 12px 12px 46px;
+            width: min(270px, 70vw);
+            aspect-ratio: 4/5;
+            transform: rotate(-4deg);
+            box-shadow: 0 24px 60px #0008;
+            cursor: pointer;
+            flex: none
+        }
+
+        .pol div {
+            height: 100%;
+            background: linear-gradient(#8aa0c0, #f3b56a 60%, #3a2a3a) center/cover;
+            display: grid;
+            place-items: center;
+            font-size: 14px
+        }
+
+        .stack {
+            display: flex
+        }
+
+        .stack .pol {
+            width: 110px;
+            padding: 5px 5px 18px;
+            margin: 0 -18px;
+            font-size: 0
+        }
+
+        .verse {
+            font-style: italic;
+            color: #ffe9c4;
+            font-size: clamp(18px, 3vw, 28px)
+        }
+
+        @media(min-width:800px) {
+            .toast {
+                display: grid !important;
+                grid-template-columns: auto auto;
+                align-content: center;
+                justify-content: center;
+                column-gap: 80px;
+                text-align: left
+            }
+
+            .toast button {
+                grid-column: 1/3;
+                justify-self: center
+            }
+        }
+
+        #s {
+            transition: opacity .6s, filter .6s, transform .6s
+        }
+
+        h1 .g,
+        h2 .g {
+            background: linear-gradient(100deg, #f5c978 35%, #fffbe8 50%, #f5c978 65%) 0/250% 100%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            padding: 0 .1em;
+            animation: shine 3s linear infinite
+        }
+
+        @keyframes shine {
+            from {
+                background-position: 100% 0
+            }
+
+            to {
+                background-position: -150% 0
+            }
+        }
+
+        .lan {
+            animation: none
+        }
+
+        .lan:not(.mini) {
+            position: relative;
+            will-change: transform
+        }
+
+        .lan:not(.mini)::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            box-shadow: 0 0 130px 24px #ffae4a99;
+            animation: glow 1.6s ease-in-out infinite alternate
+        }
+
+        @keyframes glow {
+            from {
+                opacity: .2
+            }
+
+            to {
+                opacity: 1
+            }
+        }
+
+        .lan.mini {
+            animation: drift 4s ease-in-out infinite alternate
+        }
+
+        @keyframes drift {
+            to {
+                transform: translate3d(0, -14px, 0)
+            }
+        }
+
+        #rk .r {
+            animation: sway 1.4s ease-in-out infinite alternate
+        }
+
+        #rk .r.go {
+            animation: none
+        }
+
+        @keyframes sway {
+            to {
+                translate: 0 -8px
+            }
+        }
+
+        .card.flip {
+            animation: flip .8s cubic-bezier(.2, .8, .3, 1.3)
+        }
+
+        @keyframes flip {
+            from {
+                transform: perspective(700px) rotateY(-100deg) scale(.7);
+                opacity: 0
+            }
+        }
+
+        .gl i {
+            position: absolute;
+            z-index: 1;
+            bottom: 100px;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: #fffc;
+            animation: fizz 1.5s ease-in infinite
+        }
+
+        @keyframes fizz {
+            from {
+                transform: none;
+                opacity: 0
+            }
+
+            30% {
+                opacity: 1
+            }
+
+            to {
+                transform: translateY(-85px);
+                opacity: 0
+            }
+        }
+
+        .pol.in {
+            animation: drop 1s cubic-bezier(.2, .8, .3, 1.3) both
+        }
+
+        @keyframes drop {
+            from {
+                transform: translateY(-60vh) rotate(18deg) scale(1.25);
+                opacity: 0
+            }
+        }
+
+        .pol div {
+            animation: dev 2.2s .4s both
+        }
+
+        @keyframes dev {
+            from {
+                filter: brightness(.25) sepia(1) blur(5px)
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            * {
+                animation: none !important
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="bg"></div><canvas id="c"></canvas>
+    <main id="s"></main>
+    <input id="f" type="file" accept="image/*" hidden>
+    <script>
+        // ===== EDIT THESE =====
+        const NAME = 'Geetha', FROM = 'Your Thandam!💗';
+        const PHOTOS = ['images/image1.jpg', 'images/image2.jpg', 'images/image3.jpg']; // image file names or data: URIs
+        const WISHES = ['Blessed with peace and love!', 'Success in all you do!', 'Joy in every little thing you do!'];
+        const PROMISES = ['Choosing you, every day!', 'Cheering loudest for you!', 'Holding your hand and supporting you, always❤️'];
+        // ======================
+        const s = document.getElementById('s'), bg = document.getElementById('bg'), wait = t => new Promise(r => setTimeout(r, t));
+        const add = (h, p = s) => { p.insertAdjacentHTML('beforeend', h); return p.lastElementChild };
+        async function type(text, el) { for (const ch of Array.from(text)) { el.textContent += ch; await wait(35) } }
+        const next = label => new Promise(r => add(`<button>${label}</button>`).onclick = r);
+        async function clear(cls = '') { Object.assign(s.style, { opacity: 0, filter: 'blur(12px)', transform: 'scale(1.06)' }); await wait(600); s.innerHTML = ''; s.className = cls; Object.assign(s.style, { opacity: 1, filter: 'none', transform: 'none' }) }
+
+        // stars and confetti
+        const c = document.getElementById('c'), x = c.getContext('2d'); let W, H, bits = [];
+        const size = () => { W = c.width = innerWidth; H = c.height = innerHeight }; size(); onresize = size;
+        const stars = [...Array(150)].map(() => [Math.random(), Math.random(), Math.random() * 2 + .4, Math.random() * 7]);
+        const COL = ['#ffd57a', '#fff', '#f48ad0', '#b99bff'], R = Math.random;
+        function burst(px = W / 2, py = H / 2, n = 90) { const k = COL[R() * 4 | 0]; for (let i = 0; i < n; i++) { const a = R() * 6.283, v = i % 3 ? 5 + R() : R() * 4; bits.push({ x: px, y: py, u: Math.cos(a) * v, v: Math.sin(a) * v, l: 60 + R() * 40, g: .05, c: i % 3 ? k : COL[i % 4] }) } }
+        function trail(el, ms) { const t = setInterval(() => { const b = el.getBoundingClientRect(); for (let i = 0; i < 4; i++)bits.push({ x: b.left + b.width / 2, y: b.bottom, u: R() * 2 - 1, v: R() * 3, l: 25 + R() * 25, g: .04, c: COL[i % 2] }) }, 30); setTimeout(() => clearInterval(t), ms) }
+        const show = n => { for (let i = 0; i < n; i++)setTimeout(() => burst(W * (.12 + R() * .76), H * (.1 + R() * .45), 110), i * 450) };
+        (function draw(t) {
+            x.clearRect(0, 0, W, H);
+            for (const [a, b, r, p] of stars) { x.globalAlpha = .3 + .5 * Math.abs(Math.sin(t / 900 + p)); x.fillStyle = '#ffe6b0'; const X = a * W, Y = b * H; x.fillRect(X, Y, r, r); if (r > 2) { x.fillRect(X - 4, Y + 1, 10, .7); x.fillRect(X + 1, Y - 4, .7, 10) } }
+            if (R() < .008) bits.push({ x: R() * W, y: R() * H * .4, u: 9, v: 3, l: 45, g: 0, d: 1, c: '#fff' });
+            x.globalCompositeOperation = 'lighter'; x.lineWidth = 2.5; x.lineCap = 'round';
+            bits = bits.filter(q => q.l-- > 0); for (const q of bits) {
+                q.x += q.u; q.y += q.v; q.v += q.g; if (!q.d) { q.u *= .97; q.v *= .97 } x.globalAlpha = Math.min(1, q.l / 50); if (q.t) { x.font = '22px serif'; x.fillText(q.t, q.x + Math.sin(q.l / 20) * 12, q.y) } else { x.strokeStyle = q.c; x.beginPath(); x.moveTo(q.x, q.y); x.lineTo(q.x - q.u * 3, q.y - q.v * 3); x.stroke() }
+            }
+            x.globalCompositeOperation = 'source-over';
+            requestAnimationFrame(draw)
+        })(0);
+
+        async function run() {
+            s.innerHTML = ''; s.className = ''; bg.className = '';
+            add(`<span class="from">FROM ${FROM}</span>`);
+            add(`<h1 class="in">Happy New Year,<span class="g">${NAME}💗</span></h1>`);
+            await type('I wanted to be the first to wish you this year, because I want my 2027 to start with you.', add('<p></p>'));
+            await next("See how I'm wishing you");
+
+            await clear(); add('<h2 class="in" style="font-size:18px">I wrote you something</h2>');
+            for (let i = 0; i < 14; i++) { const m = add('<div class="lan mini"></div>'); m.style.left = Math.random() * 94 + '%'; m.style.top = Math.random() * 75 + '%' }
+            const l = add('<div class="lan">🧡</div>'); add('<p class="in">Watch where it goes ✨</p>');
+            const up = 'translate3d(0,-18px,0) rotate(3deg) scale(1)';
+            await l.animate([{ transform: 'translate3d(0,0,0) rotate(-3deg) scale(1)' }, { transform: up }], { duration: 2800, easing: 'ease-in-out', fill: 'forwards' }).finished;
+            trail(l, 3000); await l.animate([{ transform: up }, { transform: `translate3d(0,${-innerHeight}px,0) rotate(-2deg) scale(.4)` }], { duration: 3200, easing: 'cubic-bezier(.45,0,.75,.6)', fill: 'forwards' }).finished; show(3); await wait(1200);
+
+            await clear(); const n = add('<div class="note"><h2>A note for you</h2></div>');
+            for (const t of [`${NAME}💗, thank you for making 2026 so happy.`, "You're my favourite person in the world.❤️", "I've always liked you, and through all the ups and downs, I want to be there for you, stand by your side, and look out for you!", 'In 2027, I just want more of us: more care, more happiness, more laughter, and countless memories together.', `— ${FROM}`, '', 'I sent three more wishes your way…']) await type(t, add('<p></p>', n));
+            await next('Send up my wishes');
+
+            await clear(); const w = add('<div class="wish"></div>');
+            const rk = add('<div id="rk"></div>');
+            const rs = ['repeating-linear-gradient(45deg,#6a2a8a 0 14px,#7d3aa0 14px 18px)', '#a8244e', 'repeating-linear-gradient(-30deg,#5a2580 0 9px,#e9b85c 9px 14px)'].map((k, i) => { const e = add(`<div class="r" style="--c:${k}"><i></i></div>`, rk); e.style.transform = `rotate(${(i - 1) * 24}deg)`; return e });
+            add('<div class="bow">🎀</div>');
+            for (let i = 0; i < 3; i++) { await wait(1400); rs[i].classList.add('go'); trail(rs[i].firstChild, 1200); await wait(900); w.textContent = WISHES[i]; w.className = 'wish in'; burst(W / 2, H * .2, 140); burst(W * .25, H * .3); burst(W * .75, H * .3); await wait(1500); w.className = 'wish' }
+            await next('My promises to you');
+
+            await clear(); add('<h2>What I promise you<span class="g">in 2027</span></h2>');
+            const card = add('<div class="card in"></div>');
+            for (let i = 0; i < 3; i++) {
+                card.innerHTML = `<b>♥</b><span class="in">${PROMISES[i]}</span><b>${[0, 1, 2].map(j => j == i ? '●' : '·').join(' ')}</b>`;
+                card.className = 'card'; card.offsetWidth; card.className = 'card flip'; burst(W / 2, H * .6, 60);
+                if (i < 2) { await next('Next promise'); s.lastElementChild.remove() }
+            }
+            await wait(1000);
+            await next('My toast to you');
+
+            await clear('toast');
+            add(`<div class="in"><h2>My first toast of 2027<span class="g">is to you, ${NAME}💗.</span></h2><p>And I hope this year brings us more memories, more happiness, and more moments together!</p></div>`);
+            add('<div class="glass"><div class="gl"></div><div class="gl"></div></div>');
+            s.querySelectorAll('.gl').forEach(g => { for (let i = 0; i < 7; i++) { const b = add('<i></i>', g); b.style.left = 8 + R() * 34 + 'px'; b.style.animationDelay = R() * 1.5 + 's' } });
+            setTimeout(() => { const b = s.querySelector('.glass').getBoundingClientRect(); burst(b.left + b.width / 2, b.top + 30, 120) }, 950);
+            await next("What I'm manifesting");
+
+            await clear(); add('<p style="font-size:10px;letter-spacing:3px;color:#f5c978">WHAT I\'M MANIFESTING</p>');
+            add('<h2>More of these, <span class="g" style="display:inline">in 2027</span></h2>');
+            const stage = add('<div style="display:grid;place-items:center;min-height:360px"></div>');
+            const stack = add('<div class="stack"></div>');
+            add('<div class="lan">🧡</div>', stage); await wait(1800);
+            for (let i = 0; i < 3; i++) {
+                stage.innerHTML = ''; const p = add('<div class="pol in"><div>Tap to add a photo</div></div>', stage), d = p.firstChild;
+                const set = u => { PHOTOS[i] = u; d.textContent = ''; d.style.backgroundImage = `url("${u}")` }; if (PHOTOS[i]) set(PHOTOS[i]);
+                p.onclick = () => { f.onchange = () => f.files[0] && set(URL.createObjectURL(f.files[0])); f.value = ''; f.click() };
+                await next(i < 2 ? 'Next' : 'Keep going'); s.lastElementChild.remove(); stack.append(p.cloneNode(true))
+            }
+
+            await clear(); bg.className = 'warm';
+            const v = add('<div></div>');
+            for (const t of ['Every wish,', 'every promise,', 'every dream,', 'every moment…']) { await type(t, add('<p class="verse"></p>', v)); await wait(400) }
+            await wait(1500); await clear();
+            add('<p class="in">…and they all lead back to you.</p>'); await wait(1500);
+            add('<h2 class="in">Happy New Year 2027!</h2>'); await wait(1200);
+            await type('You are my favorite person!💗', add('<h1 class="g"></h1>'));
+            await type('Walking into 2027, wishing more of us, more laughter, more care, more happiness, endless support, and beautiful memories together!', add('<p></p>'));
+            add(`<p class="g in">— ${FROM}</p>`); show(8); for (let i = 0; i < 30; i++)bits.push({ x: R() * W, y: H + R() * H * .5, u: 0, v: -1.5 - R() * 1.5, l: 600, g: 0, d: 1, t: '💗' });
+            await wait(3000); await next('Watch again'); await clear(); run();
+        }
+        const f = document.getElementById('f'); run();
+    </script>
+</body>
+
+</html>
